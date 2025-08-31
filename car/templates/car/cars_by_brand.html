@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block 'content' %}
+    <h2 class="mb-4">{{ brand.name }} ({{ brand.country }})</h2>
+    <div class="row">
+        {% for car in cars %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <h5>{{ car.name }}</h5>
+                    <p class="fw-bold">${{ car.price }}</p>
+                    <a href="{% url 'car_detail' car.id %}" class="btn btn-outline-primary w-100">Details</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>No cars available for this brand.</p>
+        {% endfor %}
+    </div>
+    <a href="/" class="btn btn-secondary mt-3">Back</a>
+{% endblock 'content' %}
